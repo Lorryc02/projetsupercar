@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vente de Voitures - Mercedes-AMG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Lato:wght@400&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .car-card .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .car-card .card:hover {
+            transform: scale(1.05);
+        }
+
+        .car-card .card-img-top {
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .car-card .card-body {
+            text-align: center;
+        }
+
+        .car-card .card-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .car-card .btn {
+            background-color: #d4af37;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .car-card .btn:hover {
+            background-color: #8b0000;
+        }
+
+        /* Espacement entre les cartes */
+        .card {
+            margin-bottom: 30px; /* Espacement entre les cartes */
+        }
+
+        /* Espacement entre les colonnes */
+        .row {
+            gap: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container py-5">
+        <h2 class="text-center mb-5">Modèles Mercedes-AMG</h2>
+
+        <div class="row" id="carList">
+            <!-- Les voitures Mercedes-AMG seront insérées ici dynamiquement par JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Données des voitures Mercedes-AMG
+        const mercedesCars = [
+            {
+                id: 1,
+                name: "Mercedes-AMG GLA 35",
+                description: "SUV compact de performance avec moteur 4 cylindres, 302 ch. Agilité et sportivité.",
+                price: "55 000 €",
+                image: "image/mercedes_amg_gla35.jpg" // Remplacez par le bon chemin d'image
+            },
+            {
+                id: 2,
+                name: "Mercedes-AMG C-Class Estate",
+                description: "Break de luxe avec moteur V6, 469 ch. Espace et performance sans compromis.",
+                price: "70 000 €",
+                image: "image/mercedes_amg_cclass_estate.jpg" // Remplacez par le bon chemin d'image
+            },
+            {
+                id: 3,
+                name: "Mercedes-AMG C-Class Coupe",
+                description: "Coupé sport avec moteur V8, 503 ch. Design aérodynamique et puissance.",
+                price: "75 000 €",
+                image: "image/mercedes_amg_cclass_coupe.jpg" // Remplacez par le bon chemin d'image
+            },
+            {
+                id: 4,
+                name: "Mercedes-AMG A-Class",
+                description: "Compacte sportive avec moteur 4 cylindres, 306 ch. Performance et maniabilité exceptionnelles.",
+                price: "50 000 €",
+                image: "image/mercedes_amg_aclass.jpg" // Remplacez par le bon chemin d'image
+            },
+            {
+                id: 5,
+                name: "Mercedes-AMG G-Class",
+                description: "SUV iconique avec moteur V8, 577 ch. Un symbole de puissance et de luxe.",
+                price: "130 000 €",
+                image: "image/mercedes_amg_gclass.jpg" // Remplacez par le bon chemin d'image
+            }
+        ];
+
+        // Fonction pour ajouter dynamiquement les voitures Mercedes-AMG
+        function displayCars() {
+            const carList = document.getElementById('carList');
+            mercedesCars.forEach(car => {
+                const carCard = document.createElement('div');
+                carCard.classList.add('col-md-4', 'car-card');
+
+                // HTML pour chaque voiture
+                carCard.innerHTML = `
+                    <div class="card">
+                        <img src="${car.image}" class="card-img-top car-image" alt="${car.name}">
+                        <div class="card-body">
+                            <h5 class="card-title">${car.name}</h5>
+                            <p class="card-text">${car.description}</p>
+                            <p><strong>Prix:</strong> ${car.price}</p>
+                            <a href="#" class="btn btn-primary">Réserver un essai</a>
+                        </div>
+                    </div>
+                `;
+                carList.appendChild(carCard);
+            });
+        }
+
+        // Appel de la fonction pour afficher les voitures Mercedes-AMG
+        displayCars();
+    </script>
+</body>
+
+</html>
